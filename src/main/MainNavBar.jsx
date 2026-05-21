@@ -51,8 +51,8 @@ export default function MainNavBar() {
           {/* Desktop links */}
           <ul className="hr-nav__links">
             <li><Link to="/" className="hr-nav__link">Home</Link></li>
-            <li><Link to="/" className="hr-nav__link">Campaigns</Link></li>
-            <li><Link to="/" className="hr-nav__link">How It Works</Link></li>
+            <li><Link to="/campaigns" className="hr-nav__link">Campaigns</Link></li>
+            <li><Link to="/how-it-works" className="hr-nav__link">How It Works</Link></li>
             <li><Link to="/donor/registration" className="hr-nav__link">Donor SignUp</Link></li>
 
             {/* Login dropdown */}
@@ -76,7 +76,7 @@ export default function MainNavBar() {
           </ul>
 
           {/* CTA */}
-          <Link to="/creator/login" className="hr-nav__cta">Start a Campaign</Link>
+          <Link to="/creator/register" className="hr-nav__cta">Start a Campaign</Link>
 
           {/* Hamburger */}
           <button className="hr-nav__burger" onClick={() => setMenuOpen(o => !o)} aria-label="Menu">
@@ -87,8 +87,8 @@ export default function MainNavBar() {
         {/* Mobile panel */}
         <div className={`hr-nav__mobile ${menuOpen ? 'hr-nav__mobile--open' : ''}`}>
           <Link to="/" className="hr-nav__mob-link">Home</Link>
-          <Link to="/" className="hr-nav__mob-link">Campaigns</Link>
-          <Link to="/" className="hr-nav__mob-link">How It Works</Link>
+          <Link to="/campaigns" className="hr-nav__mob-link">Campaigns</Link>
+          <Link to="/how-it-works" className="hr-nav__mob-link">How It Works</Link>
           <Link to="/donor/registration" className="hr-nav__mob-link">Donor SignUp</Link>
           <div className="hr-nav__mob-group">
             <span className="hr-nav__mob-label">Login as</span>
@@ -97,12 +97,14 @@ export default function MainNavBar() {
             <Link to="/admin/login" className="hr-nav__mob-link hr-nav__mob-link--indent">Admin</Link>
           </div>
           <Link to="/contact" className="hr-nav__mob-link">Contact</Link>
-          <Link to="/creator/login" className="hr-nav__cta" style={{ marginTop: 8 }}>Start a Campaign</Link>
+          <Link to="/creator/register" className="hr-nav__cta" style={{ marginTop: 8 }}>Start a Campaign</Link>
         </div>
       </nav>
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/campaigns" element={<Home />} />
+        <Route path="/how-it-works" element={<Home />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/donor/login" element={<DonorLogin />} />
         <Route path="/donor/registration" element={<DonorRegistration />} />
